@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Admin{% endblock %} | InquiryIQ</title>
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="flash-stack">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+</div>
+
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a href="{{ url_for('admin.dashboard') }}" class="brand"><span class="brand-mark">IQ</span> InquiryIQ</a>
+
+    <div class="side-section">
+      <div class="side-label">Overview</div>
+      <a class="side-link" href="{{ url_for('admin.dashboard') }}"><span><i class="ti ti-layout-dashboard"></i> Dashboard</span></a>
+    </div>
+
+    <div class="side-section">
+      <div class="side-label">Inquiries</div>
+      <a class="side-link" href="{{ url_for('admin.enquiries') }}">
+        <span><i class="ti ti-inbox"></i> Enquiries</span>
+        {% if new_enquiry_badge %}<span class="count">{{ new_enquiry_badge }}</span>{% endif %}
+      </a>
+      <a class="side-link" href="{{ url_for('admin.feedback_admin') }}"><span><i class="ti ti-star"></i> Feedback</span></a>
+      <a class="side-link" href="{{ url_for('admin.chat_sessions') }}"><span><i class="ti ti-message-chatbot"></i> Chat Sessions</span></a>
+    </div>
+
+    <div class="side-section">
+      <div class="side-label">Content</div>
+      <a class="side-link" href="{{ url_for('admin.content_services') }}"><span><i class="ti ti-cpu"></i> Services</span></a>
+      <a class="side-link" href="{{ url_for('admin.content_projects') }}"><span><i class="ti ti-briefcase"></i> Projects</span></a>
+      <a class="side-link" href="{{ url_for('admin.content_articles') }}"><span><i class="ti ti-article"></i> Articles</span></a>
+      <a class="side-link" href="{{ url_for('admin.content_events') }}"><span><i class="ti ti-calendar-event"></i> Events</span></a>
+      <a class="side-link" href="{{ url_for('admin.content_gallery') }}"><span><i class="ti ti-photo"></i> Gallery</span></a>
+    </div>
+
+    <div class="side-section">
+      <div class="side-label">Account</div>
+      {% if current_user.is_authenticated and current_user.is_master() %}
+      <a class="side-link" href="{{ url_for('admin.users') }}"><span><i class="ti ti-users"></i> Admin Users</span></a>
+      {% endif %}
+      <a class="side-link" href="{{ url_for('admin.account') }}"><span><i class="ti ti-settings"></i> Account</span></a>
+      <a class="side-link" href="{{ url_for('public.home') }}" target="_blank"><span><i class="ti ti-external-link"></i> View Site</span></a>
+      <a class="side-link" href="{{ url_for('auth.logout') }}"><span><i class="ti ti-logout"></i> Logout</span></a>
+    </div>
+  </aside>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+      <div class="admin-user-chip">
+        <div class="avatar">{{ current_user.username[0]|upper if current_user.is_authenticated else '?' }}</div>
+        <span>{{ current_user.username }} &middot; {{ current_user.role|capitalize }}</span>
+      </div>
+    </div>
+    <div class="admin-content">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

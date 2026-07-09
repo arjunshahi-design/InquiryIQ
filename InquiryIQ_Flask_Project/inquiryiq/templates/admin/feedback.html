@@ -1,0 +1,75 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Feedback{% endblock %}
+{% block page_title %}Feedback{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Rating</th><th>Customer</th><th>Comment</th><th>Sentiment</th><th>Status</th><th>Submitted</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for f in feedback_items %}
+        <tr>
+          <td class="stars">
+  {% for i in range(f.rating|int) %}★{% endfor %}
+  {% for i in range(5 - (f.rating|int)) %}☆{% endfor %}
+</td>
+          <td class="cell-primary">{{ f.customer_name }}<br><span class="mono-label">{{ f.company }}</span></td>
+          <td style="max-width:260px;">{{ f.comment[:90] }}{{ '...' if f.comment|length > 90 }}</td>
+          <td><span class="badge badge-{{ f.sentiment }}">{{ f.sentiment }}</span></td>
+          <td><span class="badge badge-{{ f.status }}">{{ f.status }}</span></td>
+          <td class="cell-mono">{{ f.submitted_at.strftime('%d %b %Y') }}</td>
+          <td class="row-actions">
+            <button class="btn btn-outline btn-sm" data-open-modal="view-fb-{{ f.id }}">View</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7"><div class="empty-state"><i class="ti ti-star"></i>No feedback submitted yet.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% for f in feedback_items %}
+<div class="modal-backdrop" id="view-fb-{{ f.id }}">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Feedback from {{ f.customer_name }}</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <div class="modal-body">
+      <div class="stars" style="margin-bottom:12px;">
+    {% for i in range(f.rating|int) %}★{% endfor %}
+    {% for i in range(5 - (f.rating|int)) %}☆{% endfor %}
+</div>
+      <p style="color:var(--ink); margin-bottom:16px;">{{ f.comment }}</p>
+      {% if f.admin_reply %}
+      <div class="divider"></div>
+      <p class="mono-label">Your reply</p>
+      <p style="color:var(--ink);">{{ f.admin_reply }}</p>
+      {% else %}
+      <form method="POST" action="{{ url_for('admin.feedback_reply', feedback_id=f.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field">
+          <label>Reply</label>
+          <textarea name="reply" placeholder="Thank you for your feedback..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Post Reply</button>
+      </form>
+      {% endif %}
+    </div>
+    <div class="modal-footer">
+      <form method="POST" action="{{ url_for('admin.feedback_toggle_read', feedback_id=f.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-outline btn-sm">Toggle Read</button>
+      </form>
+      <form method="POST" action="{{ url_for('admin.feedback_delete', feedback_id=f.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-danger btn-sm"><i class="ti ti-trash"></i> Delete</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+{% endblock %}

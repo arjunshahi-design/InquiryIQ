@@ -1,0 +1,90 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Enquiry #{{ enquiry.id }}{% endblock %}
+{% block page_title %}Enquiry #{{ enquiry.id }}{% endblock %}
+{% block content %}
+
+<a href="{{ url_for('admin.enquiries') }}" class="btn btn-ghost btn-sm" style="padding-left:0; margin-bottom:16px;">&larr; All enquiries</a>
+
+<div class="detail-grid">
+  <div>
+    <div class="card" style="margin-bottom:20px;">
+      <div class="toolbar">
+        <h3 style="margin:0;">{{ enquiry.job_title }}</h3>
+        <span class="badge badge-{{ enquiry.status }}">{{ enquiry.status }}</span>
+      </div>
+      <p style="color:var(--ink); white-space:pre-wrap;">{{ enquiry.job_detail }}</p>
+    </div>
+
+    {% if enquiry.admin_reply %}
+    <div class="card" style="margin-bottom:20px; border-color:rgba(52,228,192,0.3);">
+      <p class="mono-label" style="margin-bottom:8px;"><i class="ti ti-corner-down-right"></i> Your reply &middot; {{ enquiry.replied_at.strftime('%d %b %Y, %H:%M') }}</p>
+      <p style="color:var(--ink);">{{ enquiry.admin_reply }}</p>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <h3>{{ 'Update reply' if enquiry.admin_reply else 'Send a reply' }}</h3>
+      <form method="POST" action="{{ url_for('admin.enquiry_detail', enquiry_id=enquiry.id) }}">
+        {{ form.hidden_tag() }}
+        <div class="field">
+          {{ form.reply(placeholder="Write your response...", rows=5) }}
+          {% for err in form.reply.errors %}<div class="form-errors">{{ err }}</div>{% endfor %}
+        </div>
+        <button type="submit" class="btn btn-primary">Save Reply &amp; Mark Replied</button>
+      </form>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:20px;">
+      <h3><i class="ti ti-radar-2"></i> AI Triage</h3>
+      <div class="detail-row"><span class="k">Category</span><span class="v"><span class="badge badge-neutral">{{ enquiry.category }}</span></span></div>
+      <div class="detail-row"><span class="k">Priority</span><span class="v"><span class="badge badge-{{ enquiry.priority }}">{{ enquiry.priority }}</span></span></div>
+      <div class="detail-row"><span class="k">Sentiment</span><span class="v"><span class="badge badge-{{ enquiry.sentiment }}">{{ enquiry.sentiment }}</span></span></div>
+      <div class="detail-row"><span class="k">AI Confidence</span><span class="v">{{ enquiry.ai_confidence }}%</span></div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3>Contact Details</h3>
+      <div class="detail-row"><span class="k">Name</span><span class="v">{{ enquiry.name }}</span></div>
+      <div class="detail-row"><span class="k">Email</span><span class="v">{{ enquiry.email }}</span></div>
+      <div class="detail-row"><span class="k">Phone</span><span class="v">{{ enquiry.phone or '--' }}</span></div>
+      <div class="detail-row"><span class="k">Company</span><span class="v">{{ enquiry.company }}</span></div>
+      <div class="detail-row"><span class="k">Country</span><span class="v">{{ enquiry.country }}</span></div>
+      <div class="detail-row"><span class="k">Submitted</span><span class="v cell-mono">{{ enquiry.submitted_at.strftime('%d %b %Y, %H:%M') }}</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Actions</h3>
+      <form method="POST" action="{{ url_for('admin.enquiry_set_status', enquiry_id=enquiry.id) }}" style="margin-bottom:10px;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="field" style="margin-bottom:10px;">
+          <select name="status" onchange="this.form.submit()">
+            {% for s in ['new','read','replied','closed'] %}
+            <option value="{{ s }}" {{ 'selected' if enquiry.status == s }}>{{ s|capitalize }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </form>
+      <button type="button" class="btn btn-danger btn-block" data-open-modal="delete-enquiry-modal">
+        <i class="ti ti-trash"></i> Delete Enquiry
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="delete-enquiry-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Delete this enquiry?</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <div class="modal-body"><p class="muted">This action cannot be undone. The enquiry and its reply will be permanently removed.</p></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" data-close-modal>Cancel</button>
+      <form method="POST" action="{{ url_for('admin.enquiry_delete', enquiry_id=enquiry.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn btn-danger"><i class="ti ti-trash"></i> Confirm Delete</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

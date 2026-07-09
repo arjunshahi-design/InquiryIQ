@@ -1,0 +1,244 @@
+{% extends "public/base.html" %}
+{% block title %}Contact Us{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container detail-grid">
+
+        <!-- LEFT COLUMN -->
+        <div>
+
+            <div class="section-header">
+                <span class="eyebrow">Get in touch</span>
+
+                <h1>Contact Us</h1>
+
+                <p>
+                    Tell us what you need. Our AI triage engine analyses every enquiry,
+                    identifies priority and routes it to the right member of our team.
+                </p>
+            </div>
+
+            <div class="card" style="margin-bottom:24px;">
+
+                <h3>
+                    <i class="ti ti-radar-2"></i>
+                    How InquiryIQ Works
+                </h3>
+
+                <p>
+                    Every enquiry is automatically analysed for category, urgency
+                    and sentiment before being assigned to the appropriate team.
+                    This helps us respond faster and deliver better support.
+                </p>
+
+            </div>
+
+            <div class="contact-info-card">
+
+                <h3>Contact Information</h3>
+
+                <div class="contact-info-row">
+
+                    <span class="contact-info-icon">📍</span>
+
+                    <div>
+
+                        <strong>Address</strong>
+
+                        <p>
+                            123 Innovation Street,
+                            Sunderland,
+                            Tyne and Wear,
+                            SR1 2AH,
+                            United Kingdom
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-info-row">
+
+                    <span class="contact-info-icon">☎</span>
+
+                    <div>
+
+                        <strong>Phone</strong>
+
+                        <p>+44 191 123 4567</p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-info-row">
+
+                    <span class="contact-info-icon">✉</span>
+
+                    <div>
+
+                        <strong>Email</strong>
+
+                        <p>contact@ai-solutions.co.uk</p>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-info-row">
+
+                    <span class="contact-info-icon">🕘</span>
+
+                    <div>
+
+                        <strong>Working Hours</strong>
+
+                        <p>
+                            Monday – Friday: 9:00 AM – 6:00 PM
+                            <br>
+                            Saturday – Sunday: Closed
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN -->
+
+        <div>
+
+            <div class="card">
+
+                <h3>Send a Message</h3>
+
+                <form method="POST"
+                      action="{{ url_for('public.contact') }}"
+                      novalidate>
+
+                    {{ form.hidden_tag() }}
+
+                    <div class="field">
+
+                        <label>{{ form.name.label.text }}</label>
+
+                        {{ form.name(placeholder="Jane Doe") }}
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label>{{ form.email.label.text }}</label>
+
+                            {{ form.email(placeholder="jane@company.com") }}
+
+                        </div>
+
+                        <div class="field">
+
+                            <label>{{ form.phone.label.text }}</label>
+
+                            {{ form.phone(placeholder="+44 7700 900000") }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label>{{ form.company.label.text }}</label>
+
+                            {{ form.company(placeholder="Acme Ltd") }}
+
+                        </div>
+
+                        <div class="field">
+
+                            <label>{{ form.country.label.text }}</label>
+
+                            {{ form.country(placeholder="United Kingdom") }}
+
+                        </div>
+
+                    </div>
+
+                    <div class="field">
+
+                        <label>{{ form.job_title.label.text }}</label>
+
+                        {{ form.job_title(placeholder="Operations Manager") }}
+
+                    </div>
+
+                    <div class="field">
+
+                        <label>{{ form.job_detail.label.text }}</label>
+
+                        {{ form.job_detail(placeholder="Tell us about your software requirements...") }}
+
+                    </div>
+
+                    <p class="hint">
+
+                        We only collect the information needed to respond
+                        to your enquiry and never share your details with
+                        third parties.
+
+                    </p>
+
+                    <button type="submit"
+                            class="btn btn-primary btn-block">
+
+                        Send Enquiry
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="contact-map-section">
+
+                <h3>Find Us</h3>
+
+                <p>
+
+                    Visit AI-Solutions at our Sunderland office or
+                    arrange a meeting with our team.
+
+                </p>
+
+                <div class="contact-map">
+
+                    <iframe
+
+                        src="https://www.google.com/maps?q=Sunderland,Tyne+and+Wear,United+Kingdom&output=embed"
+
+                        loading="lazy"
+
+                        allowfullscreen
+
+                        referrerpolicy="no-referrer-when-downgrade">
+
+                    </iframe>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

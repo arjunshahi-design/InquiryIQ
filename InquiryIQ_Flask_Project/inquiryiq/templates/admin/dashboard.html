@@ -1,0 +1,79 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="bento" style="margin-bottom:24px;">
+  <div class="card metric-card metric-featured tile-wide">
+    <span class="metric-label"><i class="ti ti-inbox"></i> Total Enquiries</span>
+    <span class="metric-value">{{ total_enquiries }}</span>
+    <span class="metric-sub">{{ new_enquiries }} new, awaiting first review</span>
+  </div>
+  <div class="card metric-card">
+    <span class="metric-label"><i class="ti ti-alert-triangle"></i> High Priority</span>
+    <span class="metric-value" style="color:var(--danger);">{{ high_priority }}</span>
+    <span class="metric-sub">Flagged by AI triage</span>
+  </div>
+  <div class="card metric-card">
+    <span class="metric-label"><i class="ti ti-star"></i> Avg. Rating</span>
+    <span class="metric-value" style="color:var(--radar);">{{ avg_rating }}/5</span>
+    <span class="metric-sub">{{ total_feedback }} reviews</span>
+  </div>
+  <div class="card metric-card">
+    <span class="metric-label"><i class="ti ti-checkbox"></i> Response Rate</span>
+    <span class="metric-value">{{ response_rate }}%</span>
+    <span class="metric-sub">Replied or closed</span>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:24px;">
+  <div class="card chart-card">
+    <div class="chart-title">Enquiry volume &middot; last 14 days <span class="mono-label"><i class="ti ti-trending-up"></i></span></div>
+    <canvas id="chart-trend"></canvas>
+  </div>
+  <div class="card chart-card">
+    <div class="chart-title">Enquiries by category</div>
+    <canvas id="chart-category"></canvas>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:24px;">
+  <div class="card chart-card">
+    <div class="chart-title">Priority breakdown</div>
+    <canvas id="chart-priority"></canvas>
+  </div>
+  <div class="card chart-card">
+    <div class="chart-title">Sentiment breakdown</div>
+    <canvas id="chart-sentiment"></canvas>
+  </div>
+</div>
+
+<div class="card">
+  <div class="toolbar">
+    <h3 style="margin:0;">Recent Enquiries</h3>
+    <a href="{{ url_for('admin.enquiries') }}" class="btn btn-outline btn-sm">View all</a>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Priority</th><th>Name</th><th>Company</th><th>Category</th><th>Status</th><th>Submitted</th></tr>
+      </thead>
+      <tbody>
+        {% for e in recent_enquiries %}
+        <tr class="row-link" onclick="window.location='{{ url_for('admin.enquiry_detail', enquiry_id=e.id) }}'">
+          <td><div class="priority-ring {{ e.priority }}"><span class="dot"></span></div></td>
+          <td class="cell-primary">{{ e.name }}</td>
+          <td>{{ e.company }}</td>
+          <td><span class="badge badge-neutral">{{ e.category }}</span></td>
+          <td><span class="badge badge-{{ e.status }}">{{ e.status }}</span></td>
+          <td class="cell-mono">{{ e.submitted_at.strftime('%d %b, %H:%M') }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty-state">No enquiries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

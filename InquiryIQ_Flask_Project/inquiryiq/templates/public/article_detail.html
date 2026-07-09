@@ -1,0 +1,20 @@
+{% extends "public/base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <a href="{{ url_for('public.articles') }}" class="btn btn-ghost btn-sm" style="padding-left:0;">&larr; All articles</a>
+    <div class="prose" style="margin-top:16px;">
+      <span class="mono-label">{{ article.category }}</span>
+      <h1>{{ article.title }}</h1>
+      <div class="article-meta">By {{ article.author }} &middot; {{ article.published_at.strftime('%d %B %Y') }}</div>
+      {% if article.image_path %}
+        <img src="{{ url_for('static', filename=article.image_path) }}" alt="{{ article.title }}" class="article-hero-img" style="margin-bottom:28px;">
+      {% endif %}
+      {% for para in article.body.split('\n\n') %}
+        <p style="font-size:16.5px;">{{ para }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

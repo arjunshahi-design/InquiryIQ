@@ -1,0 +1,111 @@
+{% extends "public/base.html" %}
+{% block title %}Events{% endblock %}
+
+{% block content %}
+<section class="section page-showcase">
+  <div class="container showcase-grid">
+    <div>
+      <span class="eyebrow">Promotional and upcoming events</span>
+      <h1>Meet AI-Solutions online and in person</h1>
+      <p>Webinars, launch showcases, technology meetups and client events used to promote the company and demonstrate AI-powered prototyping.</p>
+    </div>
+    <div class="showcase-panel event-feature">
+
+    <div class="event-hero-icon">📅</div>
+
+    <span class="event-panel-label">
+        Event Portfolio
+    </span>
+
+    <h3>Promotional & Community Events</h3>
+
+    <p>
+        AI-Solutions actively participates in webinars, technology
+        exhibitions, client workshops and AI conferences to demonstrate
+        innovation and engage with customers.
+    </p>
+
+    <div class="event-panel-stats">
+
+        <div>
+            <strong>{{ upcoming|length }}</strong>
+            <span>Upcoming</span>
+        </div>
+
+        <div>
+            <strong>{{ past|length }}</strong>
+            <span>Completed</span>
+        </div>
+
+        <div>
+            <strong>AI</strong>
+            <span>Events</span>
+        </div>
+
+    </div>
+
+    <div class="event-panel-note">
+
+        <i class="ti ti-bulb"></i>
+
+        Demonstrating AI software, networking with clients and promoting
+        digital innovation across industries.
+
+    </div>
+
+</div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Upcoming</span>
+      <h2>Upcoming Events</h2>
+      <p>Workshops, webinars and community meetups hosted by AI-Solutions.</p>
+    </div>
+
+    <div class="grid-2">
+      {% for e in upcoming %}
+      {% set event_image = e.image if e.image and '/' in e.image else 'img/events/' ~ (e.image or 'conference.jpg') %}
+      <article class="card event-card">
+          <div class="event-home-icon">📅</div>
+        <img src="{{ url_for('static', filename=event_image) }}" alt="{{ e.title }}" class="event-image">
+        <div class="event-meta"><span class="badge badge-low"><i class="ti ti-bell"></i> Upcoming</span><span>{{ e.event_date.strftime('%d %b %Y') }}</span></div>
+        <h3>{{ e.title }}</h3>
+        <p class="event-location"><i class="ti ti-map-pin"></i> {{ e.location }}</p>
+        <p>{{ e.description }}</p>
+      </article>
+      {% else %}
+      <div class="empty-state"><i class="ti ti-calendar-off"></i>No upcoming events available.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Past promotional activity</span>
+      <h2>Past Events</h2>
+      <p>Evidence of conferences, launch events and client engagement used to promote the AI-Solutions brand.</p>
+    </div>
+
+    <div class="grid-2">
+      {% for e in past %}
+      {% set event_image = e.image if e.image and '/' in e.image else 'img/events/' ~ (e.image or 'conference.jpg') %}
+      <article class="card event-card past-event">
+          <div class="event-home-icon">📅</div>
+        <img src="{{ url_for('static', filename=event_image) }}" alt="{{ e.title }}" class="event-image">
+        <div class="event-meta"><span class="badge badge-neutral"><i class="ti ti-check"></i> Completed</span><span>{{ e.event_date.strftime('%d %b %Y') }}</span></div>
+        <h3>{{ e.title }}</h3>
+        <p class="event-location"><i class="ti ti-map-pin"></i> {{ e.location }}</p>
+        <p>{{ e.description }}</p>
+      </article>
+      {% else %}
+      <div class="empty-state"><i class="ti ti-calendar-off"></i>No past events available.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

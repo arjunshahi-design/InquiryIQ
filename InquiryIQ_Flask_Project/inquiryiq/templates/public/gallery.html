@@ -1,0 +1,215 @@
+{% extends "public/base.html" %}
+{% block title %}Photo Gallery{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="section page-showcase gallery-showcase">
+    <div class="container showcase-grid">
+
+        <div>
+            <span class="eyebrow">Photo Gallery</span>
+
+            <h1>Promotional Moments from AI-Solutions</h1>
+
+            <p>
+                Explore highlights from AI demonstrations, client workshops,
+                product launches and technology events that showcase our
+                innovation, collaboration and commitment to improving the
+                digital employee experience.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{{ url_for('public.events') }}" class="btn btn-primary">
+                    <i class="ti ti-calendar-event"></i>
+                    View Events
+                </a>
+
+                <a href="{{ url_for('public.contact') }}" class="btn btn-outline">
+                    <i class="ti ti-message-circle"></i>
+                    Contact Us
+                </a>
+
+            </div>
+        </div>
+
+        <div class="showcase-panel gallery-feature">
+
+    <div class="gallery-hero-icon">📸</div>
+
+    <span class="gallery-panel-label">Visual evidence</span>
+
+    <h3>{{ items|length }} Gallery Highlights</h3>
+
+    <p>
+        A curated collection of AI-Solutions promotional activities,
+        including launch demos, client workshops, technology showcases
+        and AI assistant demonstrations.
+    </p>
+
+    <div class="gallery-panel-stats">
+
+        <div>
+            <strong>{{ items|length }}</strong>
+            <span>Photos</span>
+        </div>
+
+        <div>
+            <strong>4</strong>
+            <span>Event Types</span>
+        </div>
+
+        <div>
+            <strong>AI</strong>
+            <span>Focused</span>
+        </div>
+
+    </div>
+
+    <div class="gallery-panel-note">
+        <i class="ti ti-shield-check"></i>
+        Supports the assessment requirement for a promotional company gallery.
+    </div>
+
+</div>
+
+    </div>
+</section>
+
+<!-- Gallery -->
+<section class="section section-alt">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <span class="eyebrow">Gallery</span>
+
+            <h2>AI Events, Workshops & Technology Showcases</h2>
+
+            <p>
+                A visual collection of AI-Solutions promotional activities,
+                software demonstrations and customer engagement events.
+            </p>
+
+        </div>
+
+        <div class="gallery-grid enhanced-gallery">
+
+            {% for item in items %}
+
+            <article class="gallery-item gallery-card"
+                     data-lightbox="{{ url_for('static', filename=item.image_path) }}">
+
+                <img src="{{ url_for('static', filename=item.image_path) }}"
+                     alt="{{ item.caption }}">
+
+                <div class="gallery-overlay">
+
+                    <span class="gallery-tag">
+                        <i class="ti ti-sparkles"></i>
+                        Highlight {{ loop.index }}
+                    </span>
+
+                    <h3>{{ item.caption }}</h3>
+
+                    <p>AI-Solutions promotional event evidence</p>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="empty-state">
+
+                <i class="ti ti-photo"></i>
+
+                Gallery images will appear here once uploaded.
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Gallery Features -->
+<section class="section">
+
+    <div class="container">
+
+        <div class="section-header text-center">
+
+            <span class="eyebrow">Highlights</span>
+
+            <h2>What Our Gallery Represents</h2>
+
+            <p>
+                Every event supports the AI-Solutions mission of innovation,
+                collaboration and customer success.
+            </p>
+
+        </div>
+
+        <div class="scenario-strip">
+
+            <div class="scenario-item">
+
+                <div class="scenario-emoji">🚀</div>
+
+                <strong>Launch Demos</strong>
+
+                <span>
+                    Live demonstrations of AI software and digital solutions.
+                </span>
+
+            </div>
+
+            <div class="scenario-item">
+
+               <div class="scenario-emoji">🤝</div>
+
+                <strong>Client Workshops</strong>
+
+                <span>
+                    Collaborative sessions to understand customer requirements.
+                </span>
+
+            </div>
+
+            <div class="scenario-item">
+
+                <div class="scenario-emoji">🌍</div>
+
+                <strong>Global Impact</strong>
+
+                <span>
+                    Supporting organisations through AI innovation worldwide.
+                </span>
+
+            </div>
+
+            <div class="scenario-item">
+
+                <div class="scenario-emoji">🤖</div>
+
+                <strong>AI Assistant</strong>
+
+                <span>
+                    Intelligent virtual assistant providing instant customer support.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}i

@@ -1,0 +1,28 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Chat Sessions{% endblock %}
+{% block page_title %}Chat Sessions{% endblock %}
+{% block content %}
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr><th>Session</th><th>Visitor</th><th>Messages</th><th>Last Activity</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for s in sessions %}
+        <tr class="row-link" onclick="window.location='{{ url_for('admin.chat_session_detail', session_pk=s.id) }}'">
+          <td class="cell-mono">{{ s.session_id[:12] }}...</td>
+          <td>{{ s.visitor_name }}</td>
+          <td>{{ s.messages|length }}</td>
+          <td class="cell-mono">{{ s.updated_at.strftime('%d %b %Y, %H:%M') }}</td>
+          <td><a href="{{ url_for('admin.chat_session_detail', session_pk=s.id) }}" class="btn btn-outline btn-sm">View Transcript</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5"><div class="empty-state"><i class="ti ti-message-chatbot"></i>No chatbot conversations yet.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

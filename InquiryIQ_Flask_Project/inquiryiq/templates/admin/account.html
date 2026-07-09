@@ -1,0 +1,32 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Account{% endblock %}
+{% block page_title %}Account{% endblock %}
+{% block content %}
+
+<div class="card" style="max-width:480px;">
+  <h3>Change Password</h3>
+  <form method="POST" action="{{ url_for('admin.account') }}">
+    {{ form.hidden_tag() }}
+    <div class="field">
+      <label>{{ form.current_password.label.text }}</label>
+      {{ form.current_password() }}
+      {% for err in form.current_password.errors %}<div class="form-errors">{{ err }}</div>{% endfor %}
+    </div>
+    <div class="field">
+      <label>{{ form.new_password.label.text }}</label>
+      {{ form.new_password() }}
+      {% for err in form.new_password.errors %}<div class="form-errors">{{ err }}</div>{% endfor %}
+      <p class="hint">Minimum 8 characters. Stored using bcrypt hashing.</p>
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Update Password</button>
+  </form>
+</div>
+
+<div class="card" style="max-width:480px; margin-top:20px;">
+  <h3>Signed in as</h3>
+  <div class="detail-row"><span class="k">Username</span><span class="v">{{ current_user.username }}</span></div>
+  <div class="detail-row"><span class="k">Email</span><span class="v">{{ current_user.email }}</span></div>
+  <div class="detail-row"><span class="k">Role</span><span class="v"><span class="badge badge-neutral">{{ current_user.role }}</span></span></div>
+</div>
+
+{% endblock %}

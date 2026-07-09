@@ -1,0 +1,84 @@
+{% extends "public/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<section class="section page-showcase">
+  <div class="container showcase-grid">
+    <div>
+      <span class="eyebrow">Past software solutions</span>
+      <h1>Projects that show measurable AI outcomes</h1>
+      <p>Highlights from previous AI-Solutions prototypes and industry deployments, showing how the company supports engineering, operations and innovation teams.</p>
+    </div>
+    <div class="showcase-panel project-feature">
+
+    <div class="project-hero-icon">🚀</div>
+
+    <span class="project-panel-label">Project Portfolio</span>
+
+    <h3>Outcome-Focused AI Delivery</h3>
+
+    <p>
+        Every project demonstrates how AI-Solutions transforms business
+        challenges into measurable outcomes through intelligent automation,
+        predictive analytics and AI-powered decision support.
+    </p>
+
+    <div class="project-panel-stats">
+
+        <div>
+            <strong>{{ projects|length }}</strong>
+            <span>Projects</span>
+        </div>
+
+        <div>
+            <strong>4+</strong>
+            <span>Industries</span>
+        </div>
+
+        <div>
+            <strong>AI</strong>
+            <span>Solutions</span>
+        </div>
+
+    </div>
+
+    <div class="project-panel-note">
+        <i class="ti ti-bulb"></i>
+        Every case study includes the client challenge, implemented AI solution and measurable business outcome.
+    </div>
+
+</div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Case studies</span>
+      <h2>Industry highlights</h2>
+      <p>Examples include agriculture monitoring, logistics forecasting and enquiry triage for professional services.</p>
+    </div>
+
+    <div class="grid-2">
+      {% set fallback_images = ['img/projects/turbofarm.jpg', 'img/projects/logai.jpg', 'img/projects/inquiryiq.jpg'] %}
+      {% for p in projects %}
+      {% set project_image = p.image_path or fallback_images[(loop.index0) % (fallback_images|length)] %}
+      <article class="card project-card">
+        <img src="{{ url_for('static', filename=project_image) }}" alt="{{ p.title }}" class="project-image">
+        <div class="project-headline">
+          <div class="icon-tile"><i class="ti ti-briefcase"></i></div>
+          <div>
+            <span class="mono-label">{{ p.client_sector }}</span>
+            <h3 style="margin-top:8px;">{{ p.title }}</h3>
+          </div>
+        </div>
+        <p><strong style="color:var(--ink);">Challenge:</strong> {{ p.challenge }}</p>
+        <p><strong style="color:var(--ink);">Outcome:</strong> {{ p.outcome }}</p>
+        <a href="{{ url_for('public.contact') }}" class="btn btn-outline btn-sm"><i class="ti ti-sparkles"></i> Build something similar</a>
+      </article>
+      {% else %}
+      <div class="empty-state"><i class="ti ti-briefcase"></i> Projects will appear here once added by an admin.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

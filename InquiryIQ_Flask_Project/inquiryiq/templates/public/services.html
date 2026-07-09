@@ -1,0 +1,130 @@
+{% extends "public/base.html" %}
+{% block title %}Services{% endblock %}
+
+{% block content %}
+<section class="section page-showcase">
+  <div class="container showcase-grid">
+    <div>
+      <span class="eyebrow">AI software solutions</span>
+      <h1>Services built for the digital employee experience</h1>
+      <p>AI-Solutions helps teams identify, prioritise and fix workplace software problems faster through practical AI, automation and analytics.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('public.contact') }}" class="btn btn-primary"><i class="ti ti-send"></i> Request a solution</a>
+        <a href="{{ url_for('public.projects') }}" class="btn btn-outline"><i class="ti ti-briefcase"></i> View case studies</a>
+      </div>
+    </div>
+    <div class="showcase-panel service-feature">
+
+  <div class="service-hero-icon">🧠</div>
+
+  <span class="service-panel-label">AI Service Workflow</span>
+
+  <h3>From Enquiry to Prototype</h3>
+
+  <p>
+    AI-Solutions turns customer requirements into clear software plans,
+    using AI triage, automation and analytics to support faster prototype delivery.
+  </p>
+
+  <div class="service-panel-stats">
+    <div>
+      <strong>{{ services|length }}</strong>
+      <span>Services</span>
+    </div>
+
+    <div>
+      <strong>AI</strong>
+      <span>Powered</span>
+    </div>
+
+    <div>
+      <strong>24/7</strong>
+      <span>Assistant</span>
+    </div>
+  </div>
+
+  <div class="service-panel-note">
+    <i class="ti ti-check"></i>
+    Customers can submit job requirements without creating an account.
+  </div>
+
+</div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">What we offer</span>
+      <h2>Core service areas</h2>
+      <p>Each service includes a clear business use case, an AI-supported workflow and a route for customers to contact the team with job-specific details.</p>
+    </div>
+
+    <div class="grid-3">
+      {% set fallback_images = {
+        'settings-automation': 'img/services/automation.jpg',
+        'file-text': 'img/services/documents.jpg',
+        'chart-bar': 'img/services/analytics.jpg',
+        'radar-2': 'img/services/triage.jpg',
+        'cpu': 'img/services/chatbot.jpg',
+        'dashboard': 'img/services/dashboard.jpg',
+        'brain': 'img/services/chatbot.jpg',
+        'cloud': 'img/services/dashboard.jpg',
+        'shield-check': 'img/services/dashboard.jpg',
+        'users': 'img/services/automation.jpg'
+      } %}
+      {% for s in services %}
+      {% set service_image = s.image_path or fallback_images.get(s.icon_name, 'img/services/automation.jpg') %}
+      <article class="card service-card">
+        <div class="service-img-wrapper">
+          <img src="{{ url_for('static', filename=service_image) }}" alt="{{ s.title }}" class="service-image">
+          <div class="service-icon"><i class="ti ti-{{ s.icon_name }}"></i></div>
+        </div>
+        <span class="mono-label">AI-Solutions service</span>
+        <h3>{{ s.title }}</h3>
+        <p>{{ s.description }}</p>
+        <a href="{{ url_for('public.contact') }}" class="btn btn-ghost btn-sm"><i class="ti ti-message-circle"></i> Discuss this service</a>
+      </article>
+      {% else %}
+      <div class="empty-state"><i class="ti ti-cpu"></i> Services will appear here once added by an admin.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container scenario-strip">
+    <div class="scenario-item">
+  <img src="{{ url_for('static', filename='img/scenario/requirement-capture.jpg') }}" alt="Requirement capture">
+  <strong>Requirement capture</strong>
+  <span>Understand the customer's job details.</span>
+</div>
+
+<div class="scenario-item">
+  <img src="{{ url_for('static', filename='img/scenario/ai-triage.jpg') }}" alt="AI triage">
+  <strong>AI triage</strong>
+  <span>Classify urgency, category and sentiment.</span>
+</div>
+
+<div class="scenario-item">
+  <img src="{{ url_for('static', filename='img/scenario/prototype-delivery.jpg') }}" alt="Prototype delivery">
+  <strong>Prototype delivery</strong>
+  <span>Build affordable software proof-of-concepts.</span>
+</div>
+
+<div class="scenario-item">
+  <img src="{{ url_for('static', filename='img/scenario/business-impact.jpg') }}" alt="Business impact">
+  <strong>Business impact</strong>
+  <span>Track enquiries, demand and outcomes.</span>
+</div>
+  </div>
+</section>
+
+<section class="section section-alt text-center">
+  <div class="container">
+    <h2>Not sure which service fits?</h2>
+    <p style="max-width:560px; margin:0 auto 28px;">Send the job requirement through the Contact Us form. No account or password is needed for customers.</p>
+    <a href="{{ url_for('public.contact') }}" class="btn btn-primary"><i class="ti ti-mail-fast"></i> Contact Us</a>
+  </div>
+</section>
+{% endblock %}

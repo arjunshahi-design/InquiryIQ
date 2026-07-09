@@ -1,0 +1,5 @@
+<svg width="120" height="28" viewBox="0 0 120 28" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="14" cy="14" r="12" fill="none" stroke="#34E4C0" stroke-width="1.5"/>
+  <circle cx="14" cy="14" r="4" fill="#FFB020"/>
+  <text x="34" y="19" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="#EDEFF3">InquiryIQ</text>
+</svg>

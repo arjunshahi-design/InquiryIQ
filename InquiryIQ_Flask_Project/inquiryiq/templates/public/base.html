@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}InquiryIQ{% endblock %} | AI-Solutions</title>
+<meta name="description" content="AI-Solutions -- AI-powered software solutions and the InquiryIQ customer enquiry triage system.">
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<div class="flash-stack">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+</div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="{{ url_for('public.home') }}" class="brand">
+      <span class="brand-mark">AI</span><span class="brand-text">AI-Solutions</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="{{ url_for('public.home') }}" class="{{ 'active' if request.endpoint == 'public.home' }}"><i class="ti ti-home"></i> Home</a></li>
+      <li><a href="{{ url_for('public.about') }}" class="{{ 'active' if request.endpoint == 'public.about' }}"><i class="ti ti-info-circle"></i> About</a></li>
+      <li><a href="{{ url_for('public.services') }}" class="{{ 'active' if request.endpoint == 'public.services' }}"><i class="ti ti-cpu"></i> Services</a></li>
+      <li><a href="{{ url_for('public.projects') }}" class="{{ 'active' if request.endpoint == 'public.projects' }}"><i class="ti ti-briefcase"></i> Projects</a></li>
+      <li><a href="{{ url_for('public.articles') }}" class="{{ 'active' if request.endpoint in ['public.articles','public.article_detail'] }}"><i class="ti ti-article"></i> Articles</a></li>
+      <li><a href="{{ url_for('public.gallery') }}" class="{{ 'active' if request.endpoint == 'public.gallery' }}"><i class="ti ti-photo"></i> Gallery</a></li>
+      <li><a href="{{ url_for('public.events') }}" class="{{ 'active' if request.endpoint == 'public.events' }}"><i class="ti ti-calendar-event"></i> Events</a></li>
+      <li><a href="{{ url_for('public.feedback_page') }}" class="{{ 'active' if request.endpoint == 'public.feedback_page' }}"><i class="ti ti-star"></i> Feedback</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="{{ url_for('public.contact') }}" class="btn btn-primary btn-sm"><i class="ti ti-mail-fast"></i> Contact Us</a>
+      <button class="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="{{ url_for('public.home') }}" class="brand" style="margin-bottom:14px;">
+          <span class="brand-mark">AI</span><span class="brand-text">AI-Solutions</span>
+        </a>
+        <p style="max-width:280px;">AI-Solutions is a Sunderland-based AI startup. InquiryIQ is our
+          AI-powered customer inquiry tracking and admin dashboard system, built to turn every
+          enquiry into a triaged, actionable signal.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="{{ url_for('public.services') }}">Services</a>
+        <a href="{{ url_for('public.projects') }}">Projects</a>
+        <a href="{{ url_for('public.articles') }}">Articles</a>
+        <a href="{{ url_for('public.gallery') }}">Photo Gallery</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="{{ url_for('public.about') }}">About Us</a>
+        <a href="{{ url_for('public.events') }}">Events</a>
+        <a href="{{ url_for('public.feedback_page') }}">Client Feedback</a>
+        <a href="{{ url_for('public.contact') }}">Contact Us</a>
+        <a href="{{ url_for('auth.login') }}">Admin Login</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="mailto:contact@ai-solutions.co.uk">contact@ai-solutions.co.uk</a>
+        <a href="tel:+441911234567">+44 191 123 4567</a>
+        <a href="#">123 Innovation Street, Sunderland, UK</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; {{ current_year }} AI-Solutions. All rights reserved.</span>
+      <span class="mono">InquiryIQ v1.0</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Chatbot widget -->
+<button id="chatbot-toggle" aria-label="Open chat assistant">
+
+    <div class="chatbot-ai-logo">
+        AI
+    </div>
+
+</button>
+<div id="chatbot-panel">
+  <div class="chatbot-head">
+  <div class="chatbot-title">
+    <div class="assistant-avatar">AI</div>
+    <div>
+      <strong>AI Assistant</strong>
+      <small>Online now</small>
+    </div>
+  </div>
+
+  <button id="chatbot-close" class="modal-close" aria-label="Close chat">&times;</button>
+</div>
+  <div class="chatbot-body" id="chatbot-body"></div>
+  <div class="chatbot-suggestions" id="chatbot-suggestions"></div>
+  <form class="chatbot-input" id="chatbot-form">
+    <input type="text" id="chatbot-input-field" placeholder="Ask about our AI solutions..." autocomplete="off">
+    <button type="submit" class="chat-send-btn" aria-label="Send">
+    🚀
+</button>
+  </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/site.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

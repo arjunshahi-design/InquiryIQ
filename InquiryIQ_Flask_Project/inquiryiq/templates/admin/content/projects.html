@@ -1,0 +1,115 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Projects{% endblock %}
+{% block page_title %}Manage Projects{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <p class="muted" style="margin:0;">Case studies shown on the public Projects page.</p>
+  <button class="btn btn-primary" data-open-modal="create-project-modal"><i class="ti ti-plus"></i> New Project</button>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th></th><th>Title</th><th>Sector</th><th>Order</th><th></th></tr></thead>
+      <tbody>
+        {% for p in projects %}
+        <tr>
+          <td>{% if p.image_path %}<img class="thumb" src="{{ url_for('static', filename=p.image_path) }}" alt="">{% else %}<div class="thumb-fallback"><i class="ti ti-briefcase"></i></div>{% endif %}</td>
+          <td class="cell-primary">{{ p.title }}</td>
+          <td>{{ p.client_sector }}</td>
+          <td>{{ p.display_order }}</td>
+          <td class="row-actions">
+            <button class="btn btn-outline btn-sm" data-open-modal="view-project-{{ p.id }}">View</button>
+            <button class="btn btn-outline btn-sm" data-open-modal="edit-project-{{ p.id }}">Edit</button>
+            <button class="btn btn-danger btn-sm" data-open-modal="delete-project-modal" data-delete-pk="{{ p.id }}" data-delete-label="{{ p.title }}">Delete</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5"><div class="empty-state"><i class="ti ti-briefcase"></i>No projects yet.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="create-project-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>New Project</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <form method="POST" action="{{ url_for('admin.content_projects') }}" enctype="multipart/form-data">
+      {{ form.hidden_tag() }}
+      <input type="hidden" name="action" value="create">
+      <div class="modal-body">
+        <div class="field"><label>{{ form.title.label.text }}</label>{{ form.title() }}</div>
+        <div class="field"><label>{{ form.client_sector.label.text }}</label>{{ form.client_sector() }}</div>
+        <div class="field"><label>{{ form.challenge.label.text }}</label>{{ form.challenge(rows=3) }}</div>
+        <div class="field"><label>{{ form.outcome.label.text }}</label>{{ form.outcome(rows=3) }}</div>
+        <div class="field"><label>{{ form.display_order.label.text }}</label>{{ form.display_order() }}</div>
+        <div class="field"><label>{{ form.image.label.text }}</label>{{ form.image() }}</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Project</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="delete-project-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Delete "<span data-delete-name></span>"?</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <div class="modal-body"><p class="muted">This action cannot be undone.</p></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" data-close-modal>Cancel</button>
+      <form method="POST" action="{{ url_for('admin.content_projects') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="pk">
+        <button type="submit" class="btn btn-danger"><i class="ti ti-trash"></i> Confirm Delete</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% for p in projects %}
+<div class="modal-backdrop" id="view-project-{{ p.id }}">
+  <div class="modal-box">
+    <div class="modal-head"><h3>{{ p.title }}</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <div class="modal-body">
+      {% if p.image_path %}<img class="content-img" src="{{ url_for('static', filename=p.image_path) }}" alt="" style="margin-bottom:16px;">{% endif %}
+      <p class="mono-label">{{ p.client_sector }}</p>
+      <p style="color:var(--ink);"><strong>Challenge:</strong> {{ p.challenge }}</p>
+      <p style="color:var(--ink);"><strong>Outcome:</strong> {{ p.outcome }}</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" data-close-modal onclick="document.getElementById('delete-project-modal').classList.add('open'); document.querySelector('#delete-project-modal input[name=pk]').value='{{ p.id }}'; document.querySelector('#delete-project-modal [data-delete-name]').textContent='{{ p.title }}';"><i class="ti ti-trash"></i> Delete</button>
+      <button class="btn btn-secondary" data-close-modal onclick="document.getElementById('edit-project-{{ p.id }}').classList.add('open');">Edit</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="edit-project-{{ p.id }}">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Edit Project</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <form method="POST" action="{{ url_for('admin.content_projects') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="edit">
+      <input type="hidden" name="pk" value="{{ p.id }}">
+      <div class="modal-body">
+        <div class="field"><label>Title</label><input type="text" name="title" value="{{ p.title }}" required></div>
+        <div class="field"><label>Client Sector</label><input type="text" name="client_sector" value="{{ p.client_sector }}" required></div>
+        <div class="field"><label>Challenge</label><textarea name="challenge" rows="3" required>{{ p.challenge }}</textarea></div>
+        <div class="field"><label>Outcome</label><textarea name="outcome" rows="3" required>{{ p.outcome }}</textarea></div>
+        <div class="field"><label>Display Order</label><input type="text" name="display_order" value="{{ p.display_order }}"></div>
+        <div class="field"><label>Replace Image (optional)</label><input type="file" name="image"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+{% endblock %}

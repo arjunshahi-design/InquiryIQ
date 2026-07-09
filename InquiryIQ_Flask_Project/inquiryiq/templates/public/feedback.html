@@ -1,0 +1,72 @@
+{% extends "public/base.html" %}
+{% block title %}Feedback{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container detail-grid">
+    <div>
+      <div class="section-header">
+        <span class="eyebrow">Client voices</span>
+        <h1>Feedback</h1>
+        <p>Honest reviews from the businesses we've worked with.</p>
+      </div>
+      {% for f in feedback_items %}
+      <div class="card" style="margin-bottom:16px;">
+  <span class="badge badge-positive" style="margin-bottom:14px;">
+    Verified Client
+  </span>
+
+  <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+          <div class="stars">
+    {% for i in range(f.rating|int) %}★{% endfor %}
+    {% for i in range(5 - (f.rating|int)) %}☆{% endfor %}
+</div>
+          <span class="badge badge-{{ f.sentiment }}">{{ f.sentiment }}</span>
+        </div>
+        <p style="margin-top:12px;">&ldquo;{{ f.comment }}&rdquo;</p>
+        <span class="mono-label">{{ f.customer_name }}{% if f.company %}, {{ f.company }}{% endif %} &middot; {{ f.submitted_at.strftime('%d %b %Y') }}</span>
+        {% if f.admin_reply %}
+        <div class="divider"></div>
+        <p class="mono-label" style="margin-bottom:6px;"><i class="ti ti-corner-down-right"></i> Response from AI-Solutions</p>
+        <p style="color:var(--ink);">{{ f.admin_reply }}</p>
+        {% endif %}
+      </div>
+      {% else %}
+      <p class="muted">No feedback submitted yet -- be the first to share yours.</p>
+      {% endfor %}
+    </div>
+
+    <div>
+      <div class="card" style="position:sticky; top:96px;">
+        <h3>Leave feedback</h3>
+        <form method="POST" action="{{ url_for('public.feedback_page') }}" novalidate>
+          {{ form.hidden_tag() }}
+          <div class="field">
+            <label for="{{ form.customer_name.id }}">{{ form.customer_name.label.text }}</label>
+            {{ form.customer_name(placeholder="Jane Doe") }}
+            {% for err in form.customer_name.errors %}<div class="form-errors">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="field">
+            <label for="{{ form.company.id }}">{{ form.company.label.text }}</label>
+            {{ form.company(placeholder="Acme Ltd") }}
+          </div>
+          <div class="field">
+            <label>Rating</label>
+            <div class="star-input" id="star-input">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            {{ form.rating(id="rating-field", style="display:none;") }}
+            {% for err in form.rating.errors %}<div class="form-errors">{{ err }}</div>{% endfor %}
+          </div>
+          <div class="field">
+            <label for="{{ form.comment.id }}">{{ form.comment.label.text }}</label>
+            {{ form.comment(placeholder="Tell us about your experience...") }}
+            {% for err in form.comment.errors %}<div class="form-errors">{{ err }}</div>{% endfor %}
+          </div>
+          <p class="hint">We only collect what's needed to display your feedback -- no data is shared with third parties.</p>
+          <button type="submit" class="btn btn-primary btn-block">Submit Feedback</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

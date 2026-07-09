@@ -1,0 +1,64 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Admin Users{% endblock %}
+{% block page_title %}Admin Users{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <p class="muted" style="margin:0;">Master admins can create and manage other admin accounts.</p>
+  <button class="btn btn-primary" data-open-modal="create-user-modal"><i class="ti ti-plus"></i> New Admin User</button>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Status</th><th>Created</th><th></th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td class="cell-primary">{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td><span class="badge badge-neutral">{{ u.role }}</span></td>
+          <td><span class="badge {{ 'badge-replied' if u.is_active_flag else 'badge-closed' }}">{{ 'Active' if u.is_active_flag else 'Inactive' }}</span></td>
+          <td class="cell-mono">{{ u.created_at.strftime('%d %b %Y') }}</td>
+          <td class="row-actions">
+            <form method="POST" action="{{ url_for('admin.users') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="action" value="toggle">
+              <input type="hidden" name="pk" value="{{ u.id }}">
+              <button type="submit" class="btn btn-outline btn-sm" {{ 'disabled' if u.id == current_user.id }}>Toggle</button>
+            </form>
+            <form method="POST" action="{{ url_for('admin.users') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="pk" value="{{ u.id }}">
+              <button type="submit" class="btn btn-danger btn-sm" {{ 'disabled' if u.id == current_user.id }}><i class="ti ti-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="create-user-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>New Admin User</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <form method="POST" action="{{ url_for('admin.users') }}">
+      {{ form.hidden_tag() }}
+      <input type="hidden" name="action" value="create">
+      <div class="modal-body">
+        <div class="field"><label>{{ form.username.label.text }}</label>{{ form.username() }}</div>
+        <div class="field"><label>{{ form.email.label.text }}</label>{{ form.email() }}</div>
+        <div class="field"><label>{{ form.password.label.text }}</label>{{ form.password() }}</div>
+        <div class="field"><label>{{ form.role.label.text }}</label>{{ form.role() }}</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Create User</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

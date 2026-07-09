@@ -1,0 +1,100 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Events{% endblock %}
+{% block page_title %}Manage Events{% endblock %}
+{% block content %}
+
+<div class="toolbar">
+  <p class="muted" style="margin:0;">Shown on the public Events page, split into upcoming and past.</p>
+  <button class="btn btn-primary" data-open-modal="create-event-modal"><i class="ti ti-plus"></i> New Event</button>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th></th><th>Title</th><th>Location</th><th>Date</th><th>Type</th><th></th></tr></thead>
+      <tbody>
+        {% for e in events %}
+        {% set event_image = e.image if e.image and '/' in e.image else 'img/events/' ~ (e.image or 'conference.jpg') %}
+        <tr>
+          <td><img class="thumb" src="{{ url_for('static', filename=event_image) }}" alt=""></td>
+          <td class="cell-primary">{{ e.title }}</td>
+          <td>{{ e.location }}</td>
+          <td class="cell-mono">{{ e.event_date.strftime('%d %b %Y, %H:%M') }}</td>
+          <td><span class="badge {{ 'badge-low' if e.is_upcoming else 'badge-neutral' }}">{{ 'Upcoming' if e.is_upcoming else 'Past' }}</span></td>
+          <td class="row-actions">
+            <button class="btn btn-outline btn-sm" data-open-modal="edit-event-{{ e.id }}">Edit</button>
+            <button class="btn btn-danger btn-sm" data-open-modal="delete-event-modal" data-delete-pk="{{ e.id }}" data-delete-label="{{ e.title }}">Delete</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6"><div class="empty-state"><i class="ti ti-calendar-event"></i>No events yet.</div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="create-event-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>New Event</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <form method="POST" action="{{ url_for('admin.content_events') }}" enctype="multipart/form-data">
+      {{ form.hidden_tag() }}
+      <input type="hidden" name="action" value="create">
+      <div class="modal-body">
+        <div class="field"><label>{{ form.title.label.text }}</label>{{ form.title() }}</div>
+        <div class="field"><label>{{ form.location.label.text }}</label>{{ form.location() }}</div>
+        <div class="field"><label>{{ form.description.label.text }}</label>{{ form.description(rows=3) }}</div>
+        <div class="field"><label>{{ form.event_date.label.text }}</label>{{ form.event_date(placeholder="2026-08-15 14:00") }}</div>
+        <div class="field"><label>{{ form.image.label.text }}</label>{{ form.image() }}</div>
+        <div class="checkbox-row">{{ form.is_upcoming() }} <label for="{{ form.is_upcoming.id }}" style="margin:0;">{{ form.is_upcoming.label.text }}</label></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Event</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="delete-event-modal">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Delete "<span data-delete-name></span>"?</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <div class="modal-body"><p class="muted">This action cannot be undone.</p></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" data-close-modal>Cancel</button>
+      <form method="POST" action="{{ url_for('admin.content_events') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="pk">
+        <button type="submit" class="btn btn-danger"><i class="ti ti-trash"></i> Confirm Delete</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% for e in events %}
+<div class="modal-backdrop" id="edit-event-{{ e.id }}">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Edit Event</h3><button class="modal-close" data-close-modal>&times;</button></div>
+    <form method="POST" action="{{ url_for('admin.content_events') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="edit">
+      <input type="hidden" name="pk" value="{{ e.id }}">
+      <div class="modal-body">
+        <div class="field"><label>Title</label><input type="text" name="title" value="{{ e.title }}" required></div>
+        <div class="field"><label>Location</label><input type="text" name="location" value="{{ e.location }}" required></div>
+        <div class="field"><label>Description</label><textarea name="description" rows="3" required>{{ e.description }}</textarea></div>
+        <div class="field"><label>Event Date/Time</label><input type="text" name="event_date" value="{{ e.event_date.strftime('%Y-%m-%d %H:%M') }}" required></div>
+        <div class="field"><label>Replace Event Image (optional)</label><input type="file" name="image"></div>
+        <div class="checkbox-row"><input type="checkbox" name="is_upcoming" id="up-{{ e.id }}" {{ 'checked' if e.is_upcoming }}><label for="up-{{ e.id }}" style="margin:0;">Upcoming event</label></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+{% endblock %}

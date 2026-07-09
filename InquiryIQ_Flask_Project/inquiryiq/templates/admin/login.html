@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | InquiryIQ</title>
+<link rel="icon" href="{{ url_for('static', filename='img/logo.svg') }}">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: radial-gradient(circle at 20% 20%, rgba(52,228,192,0.08), transparent 45%), var(--bg); }
+  .login-box { width: 100%; max-width: 400px; padding: 40px; }
+</style>
+</head>
+<body>
+<div class="flash-stack">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+</div>
+
+<div class="card login-box">
+  <div class="text-center" style="margin-bottom:28px;">
+    <div class="brand-mark" style="margin:0 auto 14px; width:44px; height:44px; font-size:18px;">IQ</div>
+    <h2 style="margin-bottom:4px;">InquiryIQ Console</h2>
+    <p class="mono-label">Admin sign in</p>
+  </div>
+  <form method="POST" action="{{ url_for('auth.login') }}" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="field">
+      <label for="{{ form.username.id }}">Username</label>
+      {{ form.username(placeholder="admin") }}
+    </div>
+    <div class="field">
+      <label for="{{ form.password.id }}">Password</label>
+      {{ form.password(placeholder="********") }}
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+  </form>
+  <p class="mono-label text-center" style="margin-top:20px;"><a href="{{ url_for('public.home') }}">&larr; Back to site</a></p>
+</div>
+</body>
+</html>
